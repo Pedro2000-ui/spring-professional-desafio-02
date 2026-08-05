@@ -18,7 +18,7 @@ public class Atividade {
     private Double    preco;
 
     @ManyToOne
-    @JoinColumn(name = "categoria_id")
+    @JoinColumn(name = "categoria_id", nullable = false) // Toda atividade deve estar atrelada a uma categoria obrigatóriamente
     private Categoria categoria;
 
     public Atividade() {}
@@ -60,6 +60,14 @@ public class Atividade {
 
     public void setPreco(Double preco) {
         this.preco = preco;
+    }
+
+    public Categoria getCategoria() {
+        return categoria;
+    }
+
+    public void setCategoria(Categoria categoria) {
+        this.categoria = categoria;
     }
 
     @Override
