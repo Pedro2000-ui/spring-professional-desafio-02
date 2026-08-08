@@ -2,9 +2,7 @@ package com.devsuperior.desafio2.entities;
 
 import jakarta.persistence.*;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Objects;
+import java.util.*;
 
 @Entity
 @Table(name = "tb_atividade")
@@ -24,16 +22,27 @@ public class Atividade {
     private Categoria categoria;
 
     @OneToMany(mappedBy = "atividade")
-    private List<Bloco> blocos =  new ArrayList<>();
+    private List<Bloco> blocos = new ArrayList<>();
+
+    /*
+     * Em relacionamentos muitos-para-muitos é comum utilizar Set,
+     * pois ele impede elementos duplicados na coleção, refletindo
+     * a regra de que uma atividade não deve estar associada duas vezes
+     * ao mesmo participante.
+     */
+    @ManyToMany(mappedBy = "atividades")
+    private Set<Participante> participantes = new HashSet<>();
 
     public Atividade() {}
 
-    public Atividade(Integer id, String nome, String descricao, Double preco, Categoria categoria) {
+    public Atividade(Integer id, String nome, String descricao, Double preco, Categoria categoria, List<Bloco> blocos, Set<Participante> participantes) {
         this.id = id;
         this.nome = nome;
         this.descricao = descricao;
         this.preco = preco;
         this.categoria = categoria;
+        this.blocos = blocos;
+        this.participantes = participantes;
     }
 
     public Integer getId() {
@@ -78,6 +87,10 @@ public class Atividade {
 
     public List<Bloco> getBlocos() {
         return blocos;
+    }
+
+    public Set<Participante> getParticipantes() {
+        return participantes;
     }
 
     @Override

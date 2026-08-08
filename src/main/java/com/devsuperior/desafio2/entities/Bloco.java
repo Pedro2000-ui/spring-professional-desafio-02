@@ -16,7 +16,7 @@ public class Bloco {
     private Instant fim;
 
     @ManyToOne
-    @JoinColumn(name = "atividade_id", nullable = false)
+    @JoinColumn(name = "atividade_id", nullable = false) // Bloco deve estar atrelado a uma atividade obrigatoriamente
     private Atividade atividade;
 
     public Bloco(){}
